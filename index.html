@@ -953,8 +953,9 @@
 <li>Modernize legacy systems and build new features</li>
 <li>Create automated tests and accelerate development workflows in general</li>
 </ul>
-<p>Enterprises are entering a phase of AI-driven development in which tools do more than suggest or autocomplete code: they operate and coordinate across systems. Four requirements follow from that shift and each is built into how clients work with IBM Bob:</p>
+<p>Enterprises are entering a phase of AI-driven development in which tools do more than suggest or autocomplete code: they operate and coordinate across systems.</p>
 <div class="admonition note">
+<p><strong>Four requirements follow from that shift and each is built into how clients work with IBM Bob:</strong></p>
 <ul>
 <li><strong>Support across the SDLC</strong>, from planning through development. The value appears when AI operates inside the existing delivery pipeline</li>
 <li><strong>Understanding of entire applications.</strong> Safe orchestration requires application-wide context, which file-level reasoning cannot provide</li>
@@ -962,11 +963,17 @@
 <li><strong>Execution of multi-step workflows.</strong> Outcomes require orchestration, iteration and validation, and a single prompt rarely supplies all three</li>
 </ul>
 </div>
-<p>The third of those requirements is the one this lab puts under the brightest light. Bob operates directly within the IBM Bob IDE (VS Code-based), and everything it does here is shaped by configuration you can read: two custom modes that define what Bob may and may not touch, three rules that forbid the mistakes a tired developer makes, and a skill that carries the method and the scripts. Throughout the lab, Bob will scan, assess, migrate and govern three client codebases, and you remain in the decision seat for every consequential step along the way.</p>
+<p>The third of those requirements is the one this lab will explore thoroughly. Bob operates directly within the IBM Bob IDE (VS Code-based), and everything Bob performs is directly guided by configurations that you (the human-in-the-loop) can read: two custom <strong>Modes</strong> that define what Bob may and may not touch; three <strong>Rules</strong> that forbid the mistakes that a fatigued developer can sometimes make; and a <strong>Skill</strong> that drives the method and the scripts. Throughout the lab, Bob will scan, assess, migrate and govern three client codebases — while you remain in the decision seat for every consequential step along the way.</p>
 <hr>
 <h2 id="iii-what-ibm-quantum-safe-explorer-adds"><strong>iii. What IBM Quantum Safe Explorer adds</strong></h2>
-<p><strong><em>IBM Quantum Safe Explorer</em> (QSE) is the instrument that finds the cryptography.</strong> It is a static analysis product that scans source code for cryptographic assets and produces an inventory of them. Each entry records the algorithm, the key size, the curve, the mode and padding, the library that supplied it and the exact file and line where it is used. For each asset it reports two labels. The <strong>quantum-safe</strong> label says whether the algorithm is breakable by a cryptographically relevant quantum computer, and the <strong>FIPS 140-3</strong> label says where the algorithm stands in QSE's knowledge base of approved algorithms. The two are separate claims, and keeping them separate is a lesson of this lab.</p>
-<p>QSE 2.3 arrives in three forms, and the lab uses all three:</p>
+<p><strong><em>IBM Quantum Safe Explorer</em> (QSE) is the instrument that identifies and locates the use of pre-quantum safe cryptography within your code and systems.</strong> It is a static analysis product that scans source code for cryptographic assets and produces an inventory of them. Each entry records the algorithm, the key size, the curve, the mode and padding, the library that supplied it, as well as the exact file and line where it is used.</p>
+<p>For each asset, QSE reports two labels:</p>
+<ol>
+<li>The <strong>quantum-safe</strong> label to denote whether the algorithm is breakable by a cryptographically relevant quantum computer</li>
+<li>The <strong>FIPS 140-3</strong> label to explain where the algorithm stands in QSE's knowledge base of approved algorithms.</li>
+</ol>
+<p>The two are separate claims, and keeping them separate is a lesson of this lab.</p>
+<p>QSE 2.3 arrives in three forms — of which this hands-on lab will make use of all three:</p>
 <table>
 <thead>
 <tr>
@@ -993,13 +1000,16 @@
 </tr>
 </tbody>
 </table>
-<p>QSE performs two kinds of scan, and knowing which one ran is part of reading its output correctly:</p>
+<div class="admonition info">
+<p class="admonition-title">TWO WAYS TO SCAN</p>
+<p>QSE performs two types of scan as part of its analysis. Understanding the value of each and knowing which is being utilized for any scan is part of reading its output correctly:</p>
 <ul>
-<li><strong>Cryptography Analysis</strong> traces data flow through compiled Java classes. It follows a constant such as <code>SHA1withRSA</code> from the configuration class where it is declared to the method where it is used, and it attaches CWE findings and both compliance labels to every asset. Python receives the closely related <strong>Usage Analysis</strong>, which writes the same result schema</li>
-<li><strong>API Discovery</strong> records the cryptographic call sites in C, C++ and the other supported languages, without data flow. It is fast and broad, and it has specific blind spots that an assessor has to know</li>
+<li><strong>Cryptography Analysis</strong> traces data flow through compiled Java classes. It follows a constant such as <code>SHA1withRSA</code> from the configuration class where it is declared to the method where it is used, and it attaches CWE findings and both compliance labels to every asset. Python receives the closely related <strong>Usage Analysis</strong>, which writes the same result schema.</li>
+<li><strong>API Discovery</strong> records the cryptographic call sites in C, C++ and the other supported languages, without data flow. It is fast and broad, and it has specific blind spots that an assessor has to know.</li>
 </ul>
 <p>Every scan also produces a <strong>Cryptography Bill of Materials</strong> (CBOM) in CycloneDX 1.6 format. That is the artifact a client's security team will eventually ask for, and it is the input to IBM Guardium Cryptography Manager where a client runs it.</p>
-<div class="admonition info">
+</div>
+<div class="admonition warning">
 <p class="admonition-title">WHAT A SCANNER CANNOT KNOW</p>
 <p>QSE answers <em>where</em> the cryptography is and <em>what</em> it is. It cannot know what the cryptography protects, for how long that protection must hold, who else has to change before an algorithm can change, or whether a value it labels <em>Unknown</em> is a harmless hash or an unprotected key exchange. Those answers come from reading the code and from asking the client, and that is the work Bob does in the modules ahead. An assessor who passes the scanner's numbers on unreviewed passes a false negative on to the CISO.</p>
 </div>
