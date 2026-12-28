@@ -1239,6 +1239,15 @@
 </table>
 <hr>
 <h2 id="index-vii-lab-prerequisites"><strong>vii. Lab prerequisites</strong></h2>
+<details class="info">
+<summary>A WORD ON WORKING WITH GENERATIVE AI</summary>
+<p>IBM Bob is powered by generative AI and LLMs, and a defining trait of these systems is that they are <em>non-deterministic</em> — unlike the <em>deterministic</em> scanner you will be pairing it with. In practice, that means the same prompt can produce a different plan, a different table or different code from one run to the next. This is both a strength and a quirk of the technology, and it is something to work <em>with</em> rather than against.</p>
+<p><strong>Precision is what tips the odds in your favor.</strong> The more clearly you describe what you want — the application, the file, the profile and the constraints — the more closely Bob's output will mirror your intent. Throughout this lab, your results may differ from the examples shown, and the scan counts themselves can shift by a few between QSE releases. Whenever an output diverges, you have three good options: refine the prompt and try again, correct Bob's work by hand, or proceed if the variation still builds, tests and scans correctly. Human review remains essential at every step, and never more so than when the subject is cryptography.</p>
+</details>
+<details class="info">
+<summary>A WORD ON BOBCOINS</summary>
+<p>Every module consumes Bob Resource Units (Bobcoins). The most expensive prompts in this lab are the code reading in Module 1 and the migration in Module 3, where Bob plans, edits, builds and tests in a loop. The skill exists in part to lower that cost: its scripts do the scanning, summarizing and gating deterministically, so Bob spends its context on reading code and reasoning about it rather than on parsing JSON. Finish each module's required prompts before you experiment with the optional variations.</p>
+</details>
 <p>The hands-on work ahead assumes you have completed the core curriculum of the <em>Climbing the AI Maturity Curve</em> L3 course, or that you hold equivalent familiarity with the Bob IDE and the Agentic Sidebar as well as Rules and custom modes. You should be comfortable in a terminal and able to read Java; the optional section of Module 3 also asks you to read C++ and Python. You do <strong>not</strong> need to be a cryptographer to benefit from this courseware.</p>
 <div class="admonition success">
 <p class="admonition-title">REQUIREMENTS</p>
@@ -1254,15 +1263,6 @@
 <li>The <strong>lab assets</strong> package, downloaded from the link in the <em>Setup</em> chapter.</li>
 </ul>
 </div>
-<details class="info">
-<summary>A WORD ON WORKING WITH GENERATIVE AI</summary>
-<p>IBM Bob is powered by generative AI and LLMs, and a defining trait of these systems is that they are <em>non-deterministic</em> — unlike the <em>deterministic</em> scanner you will be pairing it with. In practice, that means the same prompt can produce a different plan, a different table or different code from one run to the next. This is both a strength and a quirk of the technology, and it is something to work <em>with</em> rather than against.</p>
-<p><strong>Precision is what tips the odds in your favor.</strong> The more clearly you describe what you want — the application, the file, the profile and the constraints — the more closely Bob's output will mirror your intent. Throughout this lab, your results may differ from the examples shown, and the scan counts themselves can shift by a few between QSE releases. Whenever an output diverges, you have three good options: refine the prompt and try again, correct Bob's work by hand, or proceed if the variation still builds, tests and scans correctly. Human review remains essential at every step, and never more so than when the subject is cryptography.</p>
-</details>
-<details class="info">
-<summary>A WORD ON BOBCOINS</summary>
-<p>Every module consumes Bob Resource Units (Bobcoins). The most expensive prompts in this lab are the code reading in Module 1 and the migration in Module 3, where Bob plans, edits, builds and tests in a loop. The skill exists in part to lower that cost: its scripts do the scanning, summarizing and gating deterministically, so Bob spends its context on reading code and reasoning about it rather than on parsing JSON. Finish each module's required prompts before you experiment with the optional variations.</p>
-</details>
 <hr>
 <h2 id="index-viii-next-steps"><strong>viii. Next steps</strong></h2>
 <div class="admonition note">
