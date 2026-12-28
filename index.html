@@ -1015,7 +1015,7 @@
 </div>
 <hr>
 <h2 id="iv-how-bob-is-configured-for-this-lab"><strong>iv. How Bob is configured for this lab</strong></h2>
-<p>The Bob configuration you will work in is the <strong>IBM Quantum Safe Toolkit</strong>, a collection from the CE Bob Marketplace that bundles six assets. The lab package carries a copy of all six, and the setup script lays them out in your workspace's <code>.bob/</code> folder, so no Marketplace access is required to complete the course. Each asset is a plain text file you can open and read, and each is exercised somewhere in the modules ahead:</p>
+<p>The Bob configuration you will work in is the <strong>IBM Quantum Safe Toolkit</strong>, a collection from the <em>IBM Client Engineering (CE) Bob Marketplace</em> that bundles six assets. The lab package carries a copy of all six and a setup script automatically unpacks them within your workspace's <code>.bob/</code> folder. Each asset is a plain text file you can open and read, and each is exercised somewhere in the modules ahead:</p>
 <table>
 <thead>
 <tr>
@@ -1063,12 +1063,20 @@
 </tbody>
 </table>
 <div class="admonition info">
-<p class="admonition-title">WHY THREE LAYERS</p>
-<p>The <strong>rule</strong> is the non-negotiable that applies whoever is typing and whichever mode is active. The <strong>mode</strong> gives Bob a role, a workflow and a set of permissions, which is why the Assessor cannot edit code and the Remediator cannot skip the runtime proof. The <strong>skill</strong> holds the deep knowledge and the scripts, and Bob loads it only when the task calls for it, which keeps the context window free for the code in front of it. If you completed the <em>Climbing the AI Maturity Curve</em> course, you have met each of these mechanisms before. This lab is the first time you will see all three working together on a single engagement, and the last module turns the rule against Bob itself to show that it holds.</p>
+<p class="admonition-title">WHY THREE LAYERS?</p>
+<ul>
+<li>The <strong>Rule</strong> is the non-negotiable that applies whoever is typing and whichever mode is active.</li>
+<li>The <strong>Mode</strong> gives Bob a role, a workflow and a set of permissions, which is why the Assessor cannot edit code and the Remediator cannot skip the runtime proof.</li>
+<li>The <strong>Skill</strong> holds the deep knowledge and the scripts, and Bob loads it only when the task calls for it, which keeps the context window free for the code in front of it.</li>
+</ul>
+<p>If you completed the <em>Climbing the AI Maturity Curve</em> course, you have been introduced to and worked with each of these IBM Bob mechanisms previously. This hands-on lab will showcase all three concepts working together on a single engagement.</p>
 </div>
 <hr>
 <h2 id="v-the-environment-three-client-applications"><strong>v. The environment: three client applications</strong></h2>
-<p>The lab workspace holds three small applications from three fictional clients in three industries, each written in a different language and each scanned by a different QSE mode. All of them compile, all of them carry a passing test suite, and all of them are riddled with cryptography that no client should still be running. Every weakness is one that IBM Client Engineering has seen in a real client estate; every company, person and data item is invented.</p>
+<p>The lab workspace holds three small applications from three fictional clients in three industries, each written in a different language and each scanned by a different QSE mode. All of them compile, all of them carry a passing test suite, and all of them are riddled with cryptography that no client should still be running.</p>
+<div class="admonition warning">
+<p>While every "company", "person", and "asset" described in the modules ahead are <strong>fabricated and fictitious</strong>, they are nevertheless indicative of real-world vulnerabilities that IBM Client Engineering has encountered in a real-life client estates.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -1193,20 +1201,20 @@
 </table>
 <hr>
 <h2 id="vii-lab-prerequisites"><strong>vii. Lab prerequisites</strong></h2>
-<p>The hands-on work ahead assumes you have completed the core curriculum of the <em>Climbing the AI Maturity Curve</em> L3 course, or that you hold equivalent familiarity with the Bob IDE and the Agentic Sidebar as well as Rules and custom modes. You should be comfortable in a terminal and able to read Java; the optional section of Module 3 also asks you to read C++ and Python. You do <strong>not</strong> need to be a cryptographer. The modules teach the few facts that matter and show you where the tools are wrong.</p>
+<p>The hands-on work ahead assumes you have completed the core curriculum of the <em>Climbing the AI Maturity Curve</em> L3 course, or that you hold equivalent familiarity with the Bob IDE and the Agentic Sidebar as well as Rules and custom modes. You should be comfortable in a terminal and able to read Java; the optional section of Module 3 also asks you to read C++ and Python. You do <strong>not</strong> need to be a cryptographer to benefit from this courseware.</p>
 <hr>
 <p>What you <strong><em>do</em></strong> need:</p>
 <div class="admonition success">
 <p class="admonition-title">REQUIREMENTS</p>
 <ul>
-<li><strong>IBM Bob</strong> installed and authenticated on your local machine</li>
-<li>Your <strong>IBMid</strong> credentials at hand (IBM regular employees sign in with their w3id)</li>
-<li><strong>IBM Quantum Safe Explorer 2.3.x</strong>, which <strong>IBM regular employees</strong> download from the w3 software catalog over the IBM network or VPN, and which <strong>Business Partners</strong> obtain through their IBM entitlement (Passport Advantage) or their IBM team. The <em>Setup</em> chapter covers both routes</li>
-<li>A <strong>macOS</strong> or <strong>Windows 11</strong> machine with at least <strong>16 GB of RAM</strong> (32 GB recommended), since the QSE service and CLI run locally. There is no hosted environment for this lab</li>
-<li>A <strong>JDK 25 or newer</strong> with <code>javac</code>, for building the banking application and for the ML-KEM and ML-DSA support that arrived in the JCA with JDK 24 and 25</li>
-<li><strong>Git</strong>, including Git Bash on Windows, since the skill's scripts are shell and Python scripts</li>
-<li><strong>Optional</strong>, for the automotive and defense migrations only: <strong>CMake 3.20+ with OpenSSL 3.5+</strong>, and <strong>Python 3.12+</strong> with <code>cryptography</code> 46 or newer</li>
-<li>The <strong>lab assets</strong> package, downloaded from the link in the <em>Setup</em> chapter</li>
+<li><strong>IBM Bob</strong> installed and authenticated on your local machine.</li>
+<li>Your <strong>IBMid</strong> credentials at hand (IBM regular employees sign in with their w3id).</li>
+<li><strong>IBM Quantum Safe Explorer 2.3.x</strong>, which <strong>IBM regular employees</strong> download from the w3 software catalog over the IBM network or VPN, and which <strong>Business Partners</strong> obtain through their IBM entitlement (Passport Advantage) or their IBM team. The <em>Setup</em> chapter covers both routes.</li>
+<li>A <strong>macOS</strong> or <strong>Windows 11</strong> machine with at least <strong>16 GB of RAM</strong> (32 GB recommended), since the QSE service and CLI run locally. There is no hosted environment for this lab.</li>
+<li>A <strong>JDK 25 or newer</strong> with <code>javac</code>, for building the banking application and for the ML-KEM and ML-DSA support that arrived in the JCA with JDK 24 and 25.</li>
+<li><strong>Git</strong>, including Git Bash on Windows, since the skill's scripts are shell and Python scripts.</li>
+<li><strong>Optional</strong>, for the automotive and defense migrations only: <strong>CMake 3.20+ with OpenSSL 3.5+</strong>, and <strong>Python 3.12+</strong> with <code>cryptography</code> 46 or newer.</li>
+<li>The <strong>lab assets</strong> package, downloaded from the link in the <em>Setup</em> chapter.</li>
 </ul>
 </div>
 <div class="admonition warning">
