@@ -1,0 +1,1361 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Quantum Safe Readiness and Remediation with IBM Bob">
+      
+      
+        <meta name="author" content="Christopher Bienko (cdbienko@us.ibm.com)">
+      
+      
+      
+        <link rel="prev" href="../1-1/">
+      
+      
+        <link rel="next" href="../3-1/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>From Findings to a Priority Order - Quantum Safe Readiness and Remediation with IBM Bob</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/print-site.css">
+    
+      <link rel="stylesheet" href="../css/print-site-material.css">
+    
+      <link rel="stylesheet" href="../styles/override-print.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#from-findings-to-a-priority-order" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Quantum Safe Readiness and Remediation with IBM Bob" class="md-header__button md-logo" aria-label="Quantum Safe Readiness and Remediation with IBM Bob" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum Safe Readiness and Remediation with IBM Bob
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              From Findings to a Priority Order
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Quantum Safe Readiness and Remediation with IBM Bob" class="md-nav__button md-logo" aria-label="Quantum Safe Readiness and Remediation with IBM Bob" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    Quantum Safe Readiness and Remediation with IBM Bob
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../toc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table of Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registration and Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Discover
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Discover
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Discovery Across Three Codebases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Assess
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Assess
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Findings to a Priority Order
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Findings to a Priority Order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#i-from-inventory-to-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        i. From inventory to decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ii. Why this matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-assessing-the-estate-with-ibm-bob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iii. Assessing the estate with IBM Bob
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-triaging-into-two-buckets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iv. Triaging into two buckets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-asking-the-questions-the-scanner-cannot-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v. Asking the questions the scanner cannot answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-ranking-the-applications-with-moscas-inequality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vi. Ranking the applications with Mosca's inequality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-proposing-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vii. Proposing exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viii-generating-the-readiness-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        viii. Generating the readiness report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ix-key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ix. Key takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Remediate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Remediate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating Aurelia Payments to ML-KEM and ML-DSA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Automotive and Defense Migrations (optional)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Govern
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Govern
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keeping the Estate Quantum-Safe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#i-from-inventory-to-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        i. From inventory to decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ii. Why this matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-assessing-the-estate-with-ibm-bob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iii. Assessing the estate with IBM Bob
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-triaging-into-two-buckets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iv. Triaging into two buckets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-asking-the-questions-the-scanner-cannot-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v. Asking the questions the scanner cannot answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-ranking-the-applications-with-moscas-inequality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vi. Ranking the applications with Mosca's inequality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-proposing-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vii. Proposing exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viii-generating-the-readiness-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        viii. Generating the readiness report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ix-key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ix. Key takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div><p><strong>MODULE 2 | ASSESS</strong></p>
+<h1 id="from-findings-to-a-priority-order"><strong>FROM FINDINGS TO A PRIORITY ORDER</strong></h1>
+<hr>
+<h2 id="i-from-inventory-to-decision"><strong>i. From inventory to decision</strong></h2>
+<p>In the previous <strong>Discover</strong> module, you produced a verified inventory: 63 cryptographic assets across three applications, 84 high-severity findings, and a short list of weaknesses the scanner never saw. That is a complete answer to the question <em>what do we have?</em> and no answer at all to the question a CISO will ask next, which is <em>what do we do first?</em></p>
+<p>This module turns the inventory into a decision that an executive can sign: which application moves first, what "done" means for each of them and what it costs to wait. The scanner cannot make that decision, because it labels almost everything <code>high</code> and knows nothing about the business. Bob can, once it has sorted the findings by the clock they run on and interviewed the client for the two numbers the scanner lacks. The module closes with an HTML readiness report that Bob writes, reviews as the CISO would and corrects where its own first draft repeated the scanner's understatement.</p>
+<p>You stay in the <strong>🔐 Quantum-Safe Assessor</strong> mode throughout. Nothing in this module changes a line of application code.</p>
+<hr>
+<h2 id="ii-why-this-matters"><strong>ii. Why this matters</strong></h2>
+<p>Severity counts measure how much is wrong. They say nothing about how soon it matters, and an assessment that ranks applications by the number of red rows sends the client's budget to the wrong place.</p>
+<div class="admonition note">
+<p>Turning scanner output into a migration order by hand requires engineers to:</p>
+<ul>
+<li>Collapse several findings on one call site into one asset, so that a single weak line is counted once</li>
+<li>Separate what is exploitable today from what becomes exploitable when a quantum computer arrives</li>
+<li>Obtain the data lifetime and the migration time for each application from the people who own it</li>
+<li>Hold the arrival of a cryptographically relevant quantum computer as a range of scenarios, since nobody knows the year</li>
+<li>Write the result in language a board understands, with the scanner's omissions corrected</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>TASK</th>
+<th>WITH: Manual Assessment</th>
+<th>WITH: IBM Bob and Quantum Safe Explorer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triage</td>
+<td>A spreadsheet of 84 high findings, each argued over</td>
+<td>Every asset placed in one of five buckets from the skill's <code>triage.md</code>, with the blind spots added as rows the scanner never had</td>
+</tr>
+<tr>
+<td>The business inputs</td>
+<td>Workshops scheduled weeks out</td>
+<td>Bob interviews the client one application at a time, proposes a default for each question from what it read in the code, and writes <code>apps.json</code></td>
+</tr>
+<tr>
+<td>The ranking</td>
+<td>Severity counts, or whoever argues loudest</td>
+<td>Mosca's inequality per application under three scenarios for <em>z</em>, with one sentence of reasoning each</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>Findings silenced in the scanner's configuration</td>
+<td>Proposals with an owner, an expiry and evidence, which Bob itself pushes back on as a reviewer</td>
+</tr>
+<tr>
+<td>The report</td>
+<td>A deck assembled from screenshots</td>
+<td>A self-contained HTML report from <code>make_report.py</code>, reviewed for anything misleading before it leaves the workspace</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="iii-assessing-the-estate-with-ibm-bob"><strong>iii. Assessing the estate with IBM Bob</strong></h2>
+<p>The work in this module runs in <strong>🔐 Quantum-Safe Assessor</strong> mode, the same mode as Module 1. The mode's workflow covers triage, the client interview, the Mosca ranking and the report. Its guardrails forbid two shortcuts that matter here. It may not write an exception entry before you agree the owner and the expiry, and it may only quote standards dates from the skill's <code>timelines.md</code>, marked <em>verify current</em>.</p>
+<p>Using <em>Quantum-Safe Assessor</em> mode, Bob can:</p>
+<ul>
+<li>Sort every asset in the baseline inventory into the triage buckets and write the result to <code>qse/baseline/TRIAGE.md</code></li>
+<li>Play the client in an interview, propose defaults for the data lifetime and the migration time from what the code says, and record your answers in <code>apps.json</code></li>
+<li>Apply Mosca's inequality under several scenarios and rank the applications with reasons</li>
+<li>Propose exception-register entries for findings that code will not fix, and review its own proposals</li>
+<li>Generate the readiness report with <code>make_report.py</code> and audit it for anything that would mislead a reader</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">ATTENTION: NON-DETERMINISTIC WORK AHEAD</p>
+<p>Bob's responses are non-deterministic. The bucket counts, the wording of the interview questions and the shape of the readiness report's narrative may differ from those shown here, in wording and in detail.</p>
+<p><strong>All this is to say:</strong> Your results ahead may vary. The key takeaway is that you understand the two-bucket distinction, where the inputs to Mosca's inequality come from, why <em>z</em> is a range rather than a number and what a reviewer looks for in a report before a CISO sees it. Expect the defense application to rank first and the banking application third; the exact bucket counts may differ.</p>
+</div>
+<hr>
+<h2 id="iv-triaging-into-two-buckets"><strong>iv. Triaging into two buckets</strong></h2>
+<p>QSE labels almost everything <code>high</code>. A CISO cannot act on 84 highs, but they can act on two different kinds of problem with two different clocks:</p>
+<table>
+<thead>
+<tr>
+<th>BUCKET</th>
+<th>CLOCK</th>
+<th>EXAMPLES IN THIS ESTATE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Broken today</strong></td>
+<td>Already exploitable; no quantum computer needed</td>
+<td>DES, 3DES in ECB mode, AES-ECB, MD5, SHA-1 signatures, RSA-1024, DSA-1024, PKCS#1 v1.5 key wrap, hardcoded keys, static IVs, weak random number generators, PBKDF2 at 1,000 iterations</td>
+</tr>
+<tr>
+<td><strong>B. Quantum-vulnerable</strong></td>
+<td>Exploitable when a cryptographically relevant quantum computer exists, with recorded data exposed from today</td>
+<td>RSA-2048, ECDH on P-256 and P-384, ECDSA on P-256</td>
+</tr>
+</tbody>
+</table>
+<p>The skill's <code>triage.md</code> adds three more buckets: <strong>C</strong> for crypto-agility debt, <strong>D</strong> for the <em>Unknown</em> assets you resolved in Module 1, and <strong>E</strong> for false positives. An asset can sit in A and B at once, and those are the ones that move first.</p>
+<hr>
+<ol>
+<li>
+<p>Send the following prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Triage qse/baseline using the skill's references/triage.md. Put every asset (one row per asset, not per finding) into bucket A (broken today), B (quantum-vulnerable), C (agility debt), D (Unknown, resolved by you in the Discover module) or E (false positive). An asset can be A and B. Include the blind spots from BLIND-SPOTS.md. Write qse/baseline/TRIAGE.md with one table per application and a count per bucket at the top.
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>Check three placements in Bob's triage:</p>
+<ul>
+<li><code>PaymentSigner</code> with RSA-1024 and SHA-1 is <strong>A and B</strong>. It is classically weak and quantum-vulnerable at the same time</li>
+<li><code>command_link.py</code>, with ECDH on P-384 and AES-256-GCM, is <strong>B only</strong>. That was the NSA Suite B profile, later called CNSA 1.0, and it was compliant at the 2019 accreditation. It is a useful conversation to have with a defense client, because a profile that satisfied the accreditor six years ago does not satisfy CNSA 2.0 today</li>
+<li>The ten agility findings on a single call site collapse into bucket <strong>C</strong>. One policy class fixes all of them, which is the first step of the migration in Module 3</li>
+</ul>
+<p>In the documented run, Bob reported 51 rows in bucket A, 29 in B, 24 in C, 15 in D and 4 in E. The 7 rows from <code>BLIND-SPOTS.md</code> were added as assets QSE never had, all 15 <em>Unknown</em> assets were resolved and the four false positives were named:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part2-stepA-buckets.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part2-stepA-buckets.png" width="600"></a></p>
+</li>
+</ol>
+<hr>
+<h2 id="v-asking-the-questions-the-scanner-cannot-answer"><strong>v. Asking the questions the scanner cannot answer</strong></h2>
+<p>Mosca's inequality is <strong>x + y &gt; z</strong>. Suppose the data must stay secret, or the signature unforgeable, for <strong>x</strong> years. Suppose the migration takes <strong>y</strong> years and a cryptographically relevant quantum computer arrives in <strong>z</strong> years. Whenever x + y exceeds z, the organization is already late. QSE knows none of the three values. The client knows two of them, and the third is a scenario.</p>
+<hr>
+<ol>
+<li>
+<p>Send the following prompt. It asks Bob to interview you as the CISO of all three clients, and to write the answers into the business-context file the report reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Role-play: I am the CISO of all three clients. Using references/triage.md "questions to ask the client", interview me, one application at a time and at most five questions each. Then write apps.json in the workspace root from the skill's assets/apps.template.json with my answers: x_years, y_years, the reasons, the threat, and the target profile. Use z scenarios of 6, 9 and 14 years, and explain to me why z is a scenario and not a number.
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>Bob interviews you one application at a time. It starts from what it already read in the code and proposes a default for each question, so that you can answer <em>"as proposed"</em> where the default is right. In the documented run, the banking interview opened with what Bob knew from the code and then asked five questions, each with an assumed default. They covered the data lifetime and the migration time, the exposure of the traffic, the crypto module in production and the compliance profile.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part2-stepB-interview.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part2-stepB-interview.png" width="600"></a></p>
+<p>Give the following answers. They are the ones the reference solution uses, and the ranking in the next section depends on them:</p>
+<table>
+<thead>
+<tr>
+<th>APP</th>
+<th>x</th>
+<th>y</th>
+<th>TARGET PROFILE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aurelia-payments</code></td>
+<td><strong>10</strong>: signed instructions are kept as evidence for 10 years</td>
+<td><strong>4</strong>: the clearing house and the correspondent banks change in step</td>
+<td>NIST category 3</td>
+</tr>
+<tr>
+<td><code>velora-ota-gateway</code></td>
+<td><strong>15</strong>: the root key fused at production must hold for the vehicle's life</td>
+<td><strong>5</strong>: one vehicle generation plus a root-key rotation campaign</td>
+<td>NIST category 3; SLH-DSA or LMS for the boot ROM</td>
+</tr>
+<tr>
+<td><code>sentinel-tactical-messaging</code></td>
+<td><strong>25</strong>: classified traffic with a 25-year secrecy requirement</td>
+<td><strong>6</strong>: accreditation plus the replacement of fielded radios</td>
+<td><strong>CNSA 2.0</strong></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<hr>
+<ol start="3">
+<li>
+<p>With the answers recorded, Bob writes <code>apps.json</code> and shows the result under all three scenarios. In the documented run, the defense application came out at x + y = 31, late by 25, 22 and 17 years under z = 6, 9 and 14. The automotive gateway came out at 20, late by 14, 11 and 6. The bank came out at 14: late by 8 and 5, and borderline at z = 14.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part2-stepB-mosca.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part2-stepB-mosca.png" width="600"></a></p>
+<div class="admonition info">
+<p class="admonition-title">WHY z IS A RANGE</p>
+<p>Bob should explain, from the skill's <code>timelines.md</code>, that NIST's statement of 3 December 2026 says the projections for how long quantum-vulnerable algorithms remain adequate are being re-evaluated, and that a more aggressive deprecation timeline is coming. A single year for <em>z</em> would therefore be a guess dressed as a fact. The report shows every application under three values of it and lets the client choose which scenario they plan against. A plan that only works under the optimistic scenario is a risk acceptance, and the report should name it as one.</p>
+</div>
+</li>
+</ol>
+<hr>
+<h2 id="vi-ranking-the-applications-with-moscas-inequality"><strong>vi. Ranking the applications with Mosca's inequality</strong></h2>
+<hr>
+<ol>
+<li>
+<p>Send the following prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Apply Mosca with apps.json to the three applications under each z scenario, then rank them using references/prioritisation.md. For each application give one sentence on why it is where it is, and the first three concrete changes you would make. Note which of those changes are bucket A (do this sprint) versus bucket B (plan the migration).
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>The expected ranking:</p>
+<table>
+<thead>
+<tr>
+<th>RANK</th>
+<th>APP</th>
+<th>x + y</th>
+<th>z = 6 / 9 / 14</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Defense messaging</td>
+<td>31</td>
+<td>late / late / late</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Automotive OTA</td>
+<td>20</td>
+<td>late / late / late</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Banking payments</td>
+<td>14</td>
+<td>late / late / borderline</td>
+</tr>
+</tbody>
+</table>
+<p>All three are late under the planning scenario. The ranking decides the <strong>order</strong> of the work; all of it has to happen, which is what NIST's instruction to <em>aggressively accelerate, prioritizing high-risk and critical systems</em> amounts to in practice.</p>
+<div class="admonition warning">
+<p class="admonition-title">A COMMON WRONG ANSWER</p>
+<p>Ranking the bank first because it has the most high-severity findings (35) confuses two measures. Severity counts measure how much is wrong. Mosca measures how soon it matters. The defense application has fewer findings and the longest secrecy requirement, and its traffic is being recorded today.</p>
+</div>
+<p>In the documented run, Bob's first three changes per application were each tagged with their bucket. For the defense application they were ML-KEM-1024 key transport, AES-256-GCM in place of CBC without a MAC and <code>secrets</code> in place of <code>random.choice</code>. For the automotive gateway they were a dual-signature root of trust, <code>RAND_bytes</code> seeds and per-vehicle keys.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part2-stepC-changes.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part2-stepC-changes.png" width="600"></a></p>
+</li>
+</ol>
+<hr>
+<h2 id="vii-proposing-exceptions"><strong>vii. Proposing exceptions</strong></h2>
+<p>Some baseline findings will never be fixed by code. The legacy HF radios in the field cannot be re-flashed by a software release, and the 2019 RSA root key is fused into vehicles already on the road. Those belong in an exception register, with an owner and an expiry, and the register is where Module 4 begins. For now, ask Bob for proposals only.</p>
+<hr>
+<ol>
+<li>
+<p>Send the following prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Some baseline findings will not be fixed by code: the legacy HF radios, the 2019 RSA root key fused into vehicles already on the road. For each, propose an entry for qse-exceptions.json (skill template assets/qse-exceptions.template.json) with category accepted-risk, a reason, evidence, an owner and an expiry. Do not write the file yet. Show me the proposals and tell me which ones you would push back on as a reviewer.
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>Read the proposals as a reviewer would. Bob should push back on any entry without an end date, and on any <em>accepted risk</em> for something that is cheap to fix: a hardcoded key is never an accepted risk. For the fielded vehicles, the honest answer is a <strong>compensating control</strong> rather than an exception that runs until the end of the vehicle's life: an RSA-signed campaign that installs the ML-DSA root and is tracked per VIN.</p>
+<p>In the documented run, Bob reviewed its own proposals: it narrowed the radio exception to the single production call, tied the vehicle-key expiry to the rotation campaign, named the evidence gap and refused to let the automotive ECDH session hide behind either entry.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part2-stepD-pushback.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part2-stepD-pushback.png" width="600"></a></p>
+</li>
+</ol>
+<hr>
+<h2 id="viii-generating-the-readiness-report"><strong>viii. Generating the readiness report</strong></h2>
+<p>The skill's <code>make_report.py</code> turns the baseline summary and <code>apps.json</code> into a self-contained HTML page: headline numbers, one card per application with the x, y and z bar and the verdict, the before-state algorithm mix and the target profile. Generating it is a one-line task. Reviewing it is the work.</p>
+<hr>
+<ol>
+<li>
+<p>Send the following prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Generate the PQC readiness report with the skill's make_report.py, using qse/baseline/summary.json and apps.json, into qse/report-baseline.html. Then open it and review it as the CISO would: is anything misleading? In particular, check that the automotive section does not understate the quantum-vulnerable count given what we found in BLIND-SPOTS.md, and fix the narrative if it does. Finish with a five-line executive summary I can paste into an email.
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>Three things a reviewer checks:</p>
+<ul>
+<li>The report states the <strong>NIST context accurately</strong>, with no algorithm or date attributed to the statement that the statement does not contain</li>
+<li>Each application card shows <strong>x, y and the z scenarios</strong> visually, the verdict, the before-state algorithm mix and the target profile</li>
+<li>Bob flags that <strong>Unknown rows are omitted from the table</strong> and that the automotive count needs the blind-spot correction</li>
+</ul>
+<p>In the documented run, the generated report first repeated QSE's "1 Not Quantum Safe" for the automotive gateway. Bob caught it in its own review and rewrote the card with a count correction: QSE's figure of 1 understates the exposure, because the code holds 2 quantum-vulnerable assets, the RSA-2048 with SHA-1 firmware signing and the ECDH P-256 session.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part2-stepE-report-velora.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part2-stepE-report-velora.png" width="600"></a></p>
+<p>It closed with the five lines for the email. They named nine production quantum-vulnerable assets after code verification and stated that all three applications were late. They gave the top action per application and the risks not yet closed, and they explained why the scanner on its own is an insufficient control.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part2-stepE-summary.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part2-stepE-summary.png" width="600"></a></p>
+</li>
+</ol>
+<hr>
+<ol start="3">
+<li>
+<p>Open <code>qse/report-baseline.html</code> in a browser and read it as the client would. The top of the reference report shows the headline numbers, then one card per application with the x, y and z bar and the verdict. Sentinel Defence is already late under every scenario. Velora Motors is late because of the fused root key. Aurelia Bank is late under the aggressive and planning scenarios.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/qse-report-mosca-priority.png" data-desc-position="bottom"><img alt="" src="../_attachments/qse-report-mosca-priority.png" width="600"></a></p>
+<p>The reference solution's <code>results/pqc-readiness-report.html</code> holds the version with before <strong>and</strong> after; you will have your own <em>after</em> at the end of Module 3.</p>
+</li>
+</ol>
+<hr>
+<h2 id="ix-key-takeaways"><strong>ix. Key takeaways</strong></h2>
+<hr>
+<ul>
+<li>Two buckets with two clocks. <strong>Broken today</strong> is fixed this sprint whatever the quantum timeline says; <strong>quantum-vulnerable</strong> is migrated in Mosca order, with recorded data exposed from today</li>
+<li>One weak call site produces several findings. Triage counts assets, so that the ten agility notes on one line become one row and one fix</li>
+<li>The inputs to Mosca's inequality come from the client, and Bob can collect them in an interview that proposes defaults from the code. Record the reasons alongside the numbers; the reasons are what a reviewer asks about</li>
+<li><strong>z</strong> is a range of scenarios, and the report shows every application under more than one value of it</li>
+<li>Severity counts and priority order are different measures. The application with the fewest findings ranked first because its data has to stay secret for 25 years and is being recorded now</li>
+<li>An exception needs an owner, an expiry and evidence, and some findings deserve a compensating control rather than an exception at all</li>
+<li>Human review remains essential. The report generator repeated the scanner's understated automotive count, and only the review Bob ran on its own output caught it</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">CHECKPOINT</p>
+<p>You now have:</p>
+<ul>
+<li><code>qse/baseline/TRIAGE.md</code>: every asset in buckets A to E</li>
+<li><code>apps.json</code>: x, y, the z scenarios and the target profile for each application, from the client</li>
+<li>A ranked order with reasons, and exception <em>proposals</em> that have not yet been accepted</li>
+<li><code>qse/report-baseline.html</code> and a five-line executive summary</li>
+</ul>
+</div>
+<p></p>
+<p>In the next module, you will switch to the <strong>🛡️ Quantum-Safe Remediator</strong> mode and change code for the first time. You will prove that the runtime supports ML-KEM and ML-DSA before Bob writes a line against them, plan the banking migration, implement it one concern at a time with the tests green, and rescan to see what remains. Continue to <strong><a href="../3-1/" target="_blank">Module 3 | Migrating Aurelia Payments to ML-KEM and ML-DSA</a></strong>.</p>
+<hr></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../1-1/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Cryptographic Discovery Across Three Codebases">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Cryptographic Discovery Across Three Codebases
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../3-1/" class="md-footer__link md-footer__link--next" aria-label="Next: Migrating Aurelia Payments to ML-KEM and ML-DSA">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Migrating Aurelia Payments to ML-KEM and ML-DSA
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2027 IBM
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "content.code.annotate", "content.code.copy", "content.code.select", "content.tabs.link", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../js/print-site.js"></script>
+      
+        <script src="../_static/hide-toc-nav.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

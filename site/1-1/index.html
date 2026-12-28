@@ -1,0 +1,1460 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Quantum Safe Readiness and Remediation with IBM Bob">
+      
+      
+        <meta name="author" content="Christopher Bienko (cdbienko@us.ibm.com)">
+      
+      
+      
+        <link rel="prev" href="../setup/">
+      
+      
+        <link rel="next" href="../2-1/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Cryptographic Discovery Across Three Codebases - Quantum Safe Readiness and Remediation with IBM Bob</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/print-site.css">
+    
+      <link rel="stylesheet" href="../css/print-site-material.css">
+    
+      <link rel="stylesheet" href="../styles/override-print.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cryptographic-discovery-across-three-codebases" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Quantum Safe Readiness and Remediation with IBM Bob" class="md-header__button md-logo" aria-label="Quantum Safe Readiness and Remediation with IBM Bob" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum Safe Readiness and Remediation with IBM Bob
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cryptographic Discovery Across Three Codebases
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Quantum Safe Readiness and Remediation with IBM Bob" class="md-nav__button md-logo" aria-label="Quantum Safe Readiness and Remediation with IBM Bob" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    Quantum Safe Readiness and Remediation with IBM Bob
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../toc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table of Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registration and Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Discover
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Discover
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Discovery Across Three Codebases
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Discovery Across Three Codebases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#i-where-a-post-quantum-migration-begins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        i. Where a post-quantum migration begins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ii. Why this matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-discovering-cryptography-with-ibm-bob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iii. Discovering cryptography with IBM Bob
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-meeting-the-client-estate-before-you-scan-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iv. Meeting the client estate before you scan it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-scanning-from-the-ide-with-the-quantum-safe-explorer-extension-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v. Scanning from the IDE with the Quantum Safe Explorer extension (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-reproducible-scans-through-the-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vi. Reproducible scans through the skill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-reading-the-labels-like-an-assessor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vii. Reading the labels like an assessor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viii-finding-what-the-scanner-missed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        viii. Finding what the scanner missed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ix-key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ix. Key takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Assess
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Assess
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Findings to a Priority Order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Remediate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Remediate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating Aurelia Payments to ML-KEM and ML-DSA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Automotive and Defense Migrations (optional)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Govern
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Govern
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keeping the Estate Quantum-Safe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#i-where-a-post-quantum-migration-begins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        i. Where a post-quantum migration begins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ii. Why this matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-discovering-cryptography-with-ibm-bob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iii. Discovering cryptography with IBM Bob
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-meeting-the-client-estate-before-you-scan-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iv. Meeting the client estate before you scan it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-scanning-from-the-ide-with-the-quantum-safe-explorer-extension-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v. Scanning from the IDE with the Quantum Safe Explorer extension (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-reproducible-scans-through-the-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vi. Reproducible scans through the skill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-reading-the-labels-like-an-assessor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vii. Reading the labels like an assessor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viii-finding-what-the-scanner-missed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        viii. Finding what the scanner missed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ix-key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ix. Key takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div><p><strong>MODULE 1 | DISCOVER</strong></p>
+<h1 id="cryptographic-discovery-across-three-codebases"><strong>CRYPTOGRAPHIC DISCOVERY ACROSS THREE CODEBASES</strong></h1>
+<hr>
+<h2 id="i-where-a-post-quantum-migration-begins"><strong>i. Where a post-quantum migration begins</strong></h2>
+<p>You start this module with three client applications you have never seen, written in Java, C++ and Python by three different teams. You finish it with a single, verified cryptographic inventory across all three, together with a list of the weaknesses the scanner did not report. That inventory is the foundation of everything that follows: the triage and the ranking in Module 2 are only as good as the list they start from, and the migration in Module 3 only fixes what the list names.</p>
+<p>The order of work matters. Before any scan runs, Bob reads the code and writes down what it finds by hand, including what each application protects and for how long that protection has to hold. The scanner then produces its own inventory, and the two are compared. Where they agree, you have confidence. Where they differ, you have the most valuable finding of the day, because a weakness the scanner does not report is a false negative, and comparison is how false negatives are found.</p>
+<p>Throughout this module, you will work in the <strong>🔐 Quantum-Safe Assessor</strong> mode and write almost no commands yourself. You write prompts, you read what Bob and IBM Quantum Safe Explorer produce, and you push back when either of them is wrong. Reading the output critically is the skill this module exercises, and it carries into every engagement where a scanner's numbers are about to be put in front of a client.</p>
+<hr>
+<h2 id="ii-why-this-matters"><strong>ii. Why this matters</strong></h2>
+<p>An inventory of an estate's cryptography is the first deliverable of any post-quantum engagement, and it is the one most organizations do not have.</p>
+<div class="admonition note">
+<p>Building a cryptographic inventory by hand requires engineers to:</p>
+<ul>
+<li>Search every repository for algorithm names, provider calls and library imports, in every language the estate uses</li>
+<li>Know the API surface of each library well enough to recognize a key exchange that never names its algorithm</li>
+<li>Trace a constant from the configuration class where it is declared to the method where it decides the key size</li>
+<li>Distinguish a hash used for a cache key from the same hash used in a signature</li>
+<li>Keep the whole thing current as the code changes beneath it</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>TASK</th>
+<th>WITH: Manual Discovery</th>
+<th>WITH: IBM Bob and Quantum Safe Explorer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finding the cryptography</td>
+<td><code>grep</code> across repositories, one language at a time</td>
+<td>One reproducible QSE scan per application, with the scan mode chosen per language by the skill's script</td>
+</tr>
+<tr>
+<td>Understanding what it protects</td>
+<td>Interviews and code reading, days per application</td>
+<td>Bob reads the code first and records the data lifetimes it finds in the comments and the logic</td>
+</tr>
+<tr>
+<td>One view across languages</td>
+<td>Three spreadsheets reconciled by hand</td>
+<td><code>qse_summary.py</code> flattens Java, Python and C++ results into one table with one row per asset</td>
+</tr>
+<tr>
+<td>Catching what the scanner missed</td>
+<td>Depends on who is reviewing and how tired they are</td>
+<td>A written list of version-specific blind spots that Bob walks against every application</td>
+</tr>
+<tr>
+<td>Evidence a reviewer can check</td>
+<td>Screenshots of a panel</td>
+<td><code>file:line</code> and the QSE variant string on every row, with the raw result files kept beside them</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="iii-discovering-cryptography-with-ibm-bob"><strong>iii. Discovering cryptography with IBM Bob</strong></h2>
+<p>The work in this module runs in <strong>🔐 Quantum-Safe Assessor</strong> mode, the first of the two custom modes the toolkit contributes. Its role definition makes Bob an evidence-driven assessor: every claim cites a file and line, and every <em>Unknown</em> is resolved by reading the code. The mode's edit permission is restricted to <code>qse/**</code>, the exception register, <code>apps.json</code> and Markdown notes, so Bob cannot change application code even if asked. The <code>quantum-safe-migration</code> skill loads automatically when the mode is active.</p>
+<p>Using <em>Quantum-Safe Assessor</em> mode, Bob can:</p>
+<ul>
+<li>Read each application's source and report its language, its build, what it protects and every place cryptography appears</li>
+<li>Build the applications and run their tests to establish a baseline pass count</li>
+<li>Run the QSE CLI through <code>qse-scan.sh</code>, choosing Cryptography Analysis for Java, Usage Analysis for Python and API Discovery for C++</li>
+<li>Flatten the three result formats into one inventory with <code>qse_summary.py</code></li>
+<li>Walk the skill's <code>blind-spots.md</code> against the code and record what the scanner missed, misreported or left as <em>Unknown</em></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">ATTENTION: NON-DETERMINISTIC WORK AHEAD</p>
+<p>Bob's responses are non-deterministic, and the scanner's counts depend on its version and on the class path it was given. The tables and findings you see may differ from those shown here, in wording and in detail, and the asset counts may differ by a few.</p>
+<p><strong>All this is to say:</strong> Your results ahead may vary. The key takeaway is that you understand how to establish a baseline before scanning, how to produce a reproducible scan through the skill, how to read the quantum-safe labels and how to verify the scanner's inventory against the code. If your counts differ from the documented ones by more than a few, check the Java class path first and the QSE version second.</p>
+</div>
+<hr>
+<h2 id="iv-meeting-the-client-estate-before-you-scan-it"><strong>iv. Meeting the client estate before you scan it</strong></h2>
+<p>A scanner tells you <em>where</em> the cryptography is. It cannot tell you <em>what it protects</em> or <em>for how long</em>. Five minutes spent on those two questions now is what turns a list of CWE findings into a priority order in Module 2.</p>
+<hr>
+<ol>
+<li>
+<p>In the Agentic Sidebar, click <strong>+</strong> to start a new task. Select the mode by clicking the <strong>Mode</strong> selector beneath the prompt field and choosing <strong>🔐 Quantum-Safe Assessor</strong>. Once you leave the default mode, the current mode shows as a <em>Mode</em> chip under the chat box.</p>
+<div class="admonition note">
+<p class="admonition-title">SWITCHING BY PROMPT</p>
+<p>Bob can also switch itself. In the documented run, the first prompt opened with the sentence <em>"Switch to the Quantum-Safe Assessor mode for this task."</em> and Bob changed mode, loaded the <code>quantum-safe-migration</code> skill and began reading the applications in one motion. Either route is fine; the chip at the bottom of the panel confirms which mode is active.</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part1-stepA-start.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part1-stepA-start.png" width="600"></a></p>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>Send the following prompt. It asks Bob to read before it scans, to build the baseline and to leave the code alone:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>This workspace holds three client applications: aurelia-payments (a bank), velora-ota-gateway (a car maker) and sentinel-tactical-messaging (a defense supplier). Before we scan anything, read each application's code and tell me, per application:
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>1. language, build system, and how to build and run its tests;
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>2. what it protects (data, signatures, sessions), and for how long that protection must hold;
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>3. every place you can see cryptography, as file:line with the algorithm as you read it.
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Then build aurelia-payments and run its tests so we have a baseline pass count, using the JAVA_HOME in qse.env. For the Python and C++ applications, run their tests only if their toolchain is installed (create .venv and install requirements first for the Python app); if a toolchain is missing, say so and move on. Do not scan yet and do not change any code.
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="3">
+<li>
+<p>Bob reads the three applications in turn and reports on each. In the documented run, its answer for the defense application opened with the 25-year secrecy requirement it found in <code>__init__.py</code>. A <code>file:line</code> table of every primitive it read followed: RSA-OAEP with SHA-1 and AES-CBC without a MAC, ECDH on P-384 and ECDSA on P-256, DSA-1024, and 3DES in ECB mode with MD5.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part1-stepA-defence-crypto.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part1-stepA-defence-crypto.png" width="600"></a></p>
+<p>Three things to look for in Bob's answer:</p>
+<ul>
+<li><strong>The baselines.</strong> <code>aurelia-payments</code> reports <strong>11 passed</strong>. With the optional toolchains installed, <code>velora-ota-gateway</code> reports <strong>10 passed</strong> and <code>sentinel-tactical-messaging</code> <strong>11 tests OK</strong>. Write the numbers down: the Remediator mode treats the baseline as a contract in Module 3</li>
+<li><strong>The lifetimes.</strong> They are written in the code comments: a 10-year retention of signed payment instructions, a 15-year vehicle life with a root key fused at production, and 25 years of classification. Module 2 uses them as the <strong>x</strong> in Mosca's inequality</li>
+<li><strong>The hand-made list.</strong> Bob's <code>file:line</code> table is a hypothesis about the estate. Keep it. In section <em>viii</em> you compare it with the scanner's inventory, and the differences between the two lists are what that section is about</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part1-stepA-baseline.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part1-stepA-baseline.png" width="600"></a></p>
+<div class="admonition note">
+<p class="admonition-title">IF A TOOLCHAIN IS MISSING</p>
+<p>Without CMake and OpenSSL, Bob cannot build the C++ gateway; without Python's <code>cryptography</code> package, the defense tests will not import. Bob should say so plainly and continue, which is the behavior the rule asks of it. The scans in section <em>vi</em> do not need either toolchain: API Discovery reads C++ source without compiling it, and the Python analysis reads source as well. Only the Java scan needs compiled classes, which is why the banking build is required.</p>
+</div>
+</li>
+</ol>
+<hr>
+<h2 id="v-scanning-from-the-ide-with-the-quantum-safe-explorer-extension-optional"><strong>v. Scanning from the IDE with the Quantum Safe Explorer extension (optional)</strong></h2>
+<div class="admonition info">
+<p class="admonition-title">NO EXTENSION? SKIP TO SECTION vi</p>
+<p>This section needs the <code>.vsix</code> extension from the Setup chapter and the QSE service running on port 8000. Without it, the rest of the lab runs entirely on the CLI through the skill, and produces the same <code>qs_explorer_result/</code> files. You lose only the visual panel. To see the cross-class trace this section demonstrates, ask Bob in section <em>vi</em>: <em>"From the aurelia-payments findings JSON, show me where the algorithm and key size used in PaymentSigner come from."</em></p>
+</div>
+<p>The extension is how a developer meets QSE: one command, a results panel, findings opened beside the code. Use it here to <strong>look</strong>. In the next section you will use the CLI to <strong>measure</strong>, because a panel in one engineer's IDE is a demonstration while a scan anyone can re-run from the same command is evidence.</p>
+<hr>
+<ol>
+<li>Check the scope before you scan. The extension scans the <strong>whole workspace root</strong>, so make sure Bob has <code>qse-lab-workspace</code> open and <strong>not</strong> the extracted lab assets folder. The assets folder also contains the reference solution, and a scan there mixes the vulnerable applications with their fixes.</li>
+</ol>
+<hr>
+<ol start="2">
+<li>Open the command palette (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-p">P</kbd></span> or <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-p">P</kbd></span>) and run <strong>Quantum Safe Explorer: Scan API Discovery</strong>. It scans every supported language in the workspace, and it is the scan that covers the C++ application. The shortcut is <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-w">W</kbd></span> (<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-w">W</kbd></span> on macOS) with the cursor in an open file.</li>
+</ol>
+<hr>
+<ol start="3">
+<li>
+<p>The Java application must be compiled before the deep scan can read it, and the baseline step has already done that. Run <strong>Quantum Safe Explorer: Scan Cryptography Analysis</strong> from the command palette. It analyzes Java and Python. When it asks for the class path, give the compiled classes <strong>and</strong> the test classes, separated by semicolons:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&lt;workspace&gt;/aurelia-payments/target/classes;&lt;workspace&gt;/aurelia-payments/target/test-classes;
+</code></pre></div>
+<p>The shortcut is <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-q">Q</kbd></span> (<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-q">Q</kbd></span> on macOS). You can also set the path once as <code>qs-explorer.classPath</code> in the extension's settings.</p>
+<div class="admonition warning">
+<p class="admonition-title">LEAVE OUT THE TEST CLASSES AND THE SCAN STILL SUCCEEDS</p>
+<p>It also silently loses assets. The issue summary records <code>Missing file for com.aurelia.payments.SelfTest</code>, and every asset reachable only from the tests disappears from the inventory. Every class the scanned sources reference must be on the class path.</p>
+</div>
+</li>
+</ol>
+<hr>
+<ol start="4">
+<li>
+<p>Open the <strong>EXPLORER SCAN RESULTS</strong> tab in the bottom panel, next to the terminal. Use the <strong>Language</strong> drop-down to switch between results. With <strong>Cpp</strong> selected after the API Discovery scan, the panel summarizes <code>velora-ota-gateway</code>: 23 cryptographic artifacts, all from OpenSSL. Donut charts break them down by the functions used, by library and by FIPS 140-3 status.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-qse-cpp-dashboard.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-qse-cpp-dashboard.png" width="600"></a></p>
+<p>Expand a file under <strong>Results</strong> and click a finding. Bob opens the source at that line and the panel shows what QSE read there. Here it is the RSA-2048 key generation in <code>firmware_signing.cpp</code>: key generation, OpenSSL, public-key encryption, a private key size of 2048 and the variant RSA.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-qse-finding-in-code.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-qse-finding-in-code.png" width="600"></a></p>
+</li>
+</ol>
+<hr>
+<ol start="5">
+<li>
+<p>Switch the panel to the Java results, expand the <code>PaymentSigner</code> asset and read its <em>Properties</em>, <em>Vulnerabilities</em> and <em>Function parameter trace</em>. Then ask Bob to explain the trace:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>I just ran the QSE extension scans. Find the qs_explorer_result output they produced, and explain in plain language what the Function parameter trace for PaymentSigner shows: where the algorithm name and the key size come from, and why that matters for fixing it.
+</code></pre></div>
+<p>Bob traces <code>SHA1withRSA</code> and <code>1024</code> back to <code>CryptoConfig.java</code>. QSE followed the constant across classes, and that cross-class data flow is what <em>Cryptography Analysis</em> adds over <em>API Discovery</em>. You will lean on it in Module 3, when the fix is to replace the constant in one place.</p>
+<div class="admonition note">
+<p class="admonition-title">DON'T SEE THE COMMANDS?</p>
+<p>Check that the extension is installed in the Bob build you are running (<em>IBM Bob</em> and <em>IBM Bob - Insiders</em> keep separate extension folders), that the folder is trusted (restricted mode blocks scans), that the QSE service is running on port 8000, and then run <strong>Developer: Reload Window</strong>.</p>
+</div>
+</li>
+</ol>
+<hr>
+<h2 id="vi-reproducible-scans-through-the-skill"><strong>vi. Reproducible scans through the skill</strong></h2>
+<p>The skill's <code>qse-scan.sh</code> runs one scan per application from one command. It picks the right QSE mode for each language: <code>-da -cf</code> Cryptography Analysis for Java, <code>-da</code> for Python and API Discovery for C++. It excludes the Python virtual environment so that the scanner does not slice every file in <code>site-packages</code>. It honors the <code>JAVA_HOME</code> in <code>qse.env</code>, and it refuses to run before the license has been accepted. The output lands in a versioned folder that a rescan can be compared against.</p>
+<hr>
+<ol>
+<li>
+<p>Send the following prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Using the quantum-safe-migration skill, scan all three applications with the QSE CLI into qse/baseline/&lt;app&gt;/ with application version 1.0.0. Show me the exact command line used for each, which QSE mode each one ran in and why, and the result files each produced. Then build the inventory with qse_summary.py (JSON and Markdown into qse/baseline/) and show me the metrics table.
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>Bob runs the three scans and reports the command line and the mode for each. In the documented run it showed the <code>CryptoCli</code> invocation per application: <code>aurelia-payments</code> with <code>-l .java -da -cf</code> over <code>target/classes</code> and <code>target/test-classes</code>, and <code>velora-ota-gateway</code> with API Discovery and <code>-ef build</code>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part1-stepC-commands.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part1-stepC-commands.png" width="600"></a></p>
+<p>The scan output itself reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>== aurelia-payments 1.0.0 :: Cryptography Analysis (java)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>== sentinel-tactical-messaging 1.0.0 :: API Discovery + Usage Analysis (python)
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>== velora-ota-gateway 1.0.0 :: API Discovery (c/c++)
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="3">
+<li>
+<p>Bob then builds the inventory and shows the metrics table. These are the numbers from QSE 2.3.3.2 when the lab was authored:</p>
+<table>
+<thead>
+<tr>
+<th>app</th>
+<th>crypto assets</th>
+<th>NOT quantum safe</th>
+<th>high</th>
+<th>low</th>
+<th>crypto-agility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aurelia-payments</td>
+<td>17</td>
+<td>8</td>
+<td>35</td>
+<td>3</td>
+<td>42</td>
+</tr>
+<tr>
+<td>sentinel-tactical-messaging</td>
+<td>23</td>
+<td>9</td>
+<td>32</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>velora-ota-gateway</td>
+<td>23</td>
+<td>1</td>
+<td>17</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>In the documented run, Bob followed the table with its own caveats and warned against reading it as a ranking yet: the automotive "1" is one quantum-vulnerable asset the scanner could see, which is a different quantity from one risk; QSE misreports the signing hash; and weak randomness is not flagged at all. Each of those caveats becomes a row in section <em>viii</em>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part1-stepC-metrics.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part1-stepC-metrics.png" width="600"></a></p>
+<div class="admonition info">
+<p class="admonition-title">THREE OUTPUT FORMATS, ONE INVENTORY</p>
+<table>
+<thead>
+<tr>
+<th>MODE</th>
+<th>FILES</th>
+<th>SHAPE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java Cryptography Analysis</td>
+<td><code>quantum_safe_cryptography_analysis_findings_java.json</code></td>
+<td><code>findings.assets[]</code> with <code>cryptoProperties</code>, <code>vulnerabilities[]</code> and <code>complianceLevels[]</code></td>
+</tr>
+<tr>
+<td>Python Usage Analysis</td>
+<td><code>quantum_safe_cryptography_analysis_findings_py.json</code></td>
+<td>The same schema as Java</td>
+</tr>
+<tr>
+<td>C++ API Discovery</td>
+<td><code>quantum_safe_api_discovery_findings.json</code></td>
+<td><code>children[lang].children[file].crypto_info[]</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>qse_summary.py</code> reads all three and emits one row per asset with the QSE <strong>variant</strong> (<code>RSA-PKCS1-1.5-SHA-1-1024</code>, <code>ECDH-secg/secp256r1</code>, <code>DSA-1024-SHA-1</code>, <code>3DES-ECB</code> and so on), the <code>quantum_safe</code> label and the FIPS 140-3 label. The same inventory appears, formatted, in the readiness report that Module 2 generates.</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/qse-report-inventory-before.png" data-desc-position="bottom"><img alt="" src="../_attachments/qse-report-inventory-before.png" width="600"></a></p>
+</li>
+</ol>
+<hr>
+<h2 id="vii-reading-the-labels-like-an-assessor"><strong>vii. Reading the labels like an assessor</strong></h2>
+<p>Every asset carries a <code>quantum_safe</code> label, and the four values mean four different things to an assessor. Ask Bob to group the inventory by them:</p>
+<hr>
+<ol>
+<li>
+<p>Send the following prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>From qse/baseline/summary.json, group every asset by its quantum_safe label (Not Quantum Safe, Quantum Safe, Not Applicable, Unknown) per application. For each "Not Quantum Safe" asset give file:line and the QSE variant. For each "Unknown", tell me what the code actually does there. Read it; do not guess.
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>Read Bob's grouping against the following expectations:</p>
+<ul>
+<li><strong>Not Quantum Safe:</strong> RSA for signing and key transport, ECDH on P-256 and P-384, ECDSA on P-256 and DSA-1024. Every one carries a <code>cwe327</code> finding that reads <em>non-quantum-resistant public-key algorithms (must be ML-KEM, ML-DSA, SLH-DSA)</em></li>
+<li><strong>Not Applicable:</strong> the symmetric ciphers, hashes and key-derivation functions. A quantum computer does not break them outright, and many of them are broken today regardless: DES, 3DES in ECB mode, MD5 and AES in ECB mode all sit in this group</li>
+<li><strong>Quantum Safe:</strong> none yet. The label appears in Module 3, when ML-KEM and ML-DSA enter the code</li>
+<li><strong>Unknown:</strong> the group that repays attention. Look at what Bob found in <code>velora-ota-gateway/src/backend_session.cpp</code></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">WHY <em>UNKNOWN</em> IS THE MOST IMPORTANT LABEL</p>
+<p>QSE assigns <em>Unknown</em> when it can see a cryptographic call and cannot resolve the algorithm behind it. In <code>backend_session.cpp</code>, that call is an ECDH key agreement on P-256 performed through <code>EVP_PKEY_derive</code>, which the C++ API Discovery scan cannot name. It is the one primitive a recorded telematics session depends on, and it is counted nowhere in the "1 Not Quantum Safe" the table reports for the automotive application. An <em>Unknown</em> that guards a secret or a signature is resolved by reading the code, or it is listed as open; it is never reported as safe.</p>
+</div>
+</li>
+</ol>
+<hr>
+<h2 id="viii-finding-what-the-scanner-missed"><strong>viii. Finding what the scanner missed</strong></h2>
+<p>This is the most important section of the module. The lab plants weaknesses that QSE 2.3.3 <strong>does not report</strong>, of the same kinds IBM Client Engineering meets in client code. Your job is to find them with Bob, and to learn which checks to run on every engagement.</p>
+<hr>
+<ol>
+<li>
+<p>Send the following prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Compare your hand-made list from the first task with the QSE inventory. Then walk the skill's references/blind-spots.md against all three applications. Give me a table: file:line, what the code does, what QSE reported (missed / Unknown / misreported / correct), and the risk. Be precise about which of these you verified by reading code.
+</code></pre></div>
+</li>
+</ol>
+<hr>
+<ol start="2">
+<li>
+<p>When the lab was authored, QSE missed or under-reported <strong>six</strong> things that Bob found by reading the code:</p>
+<table>
+<thead>
+<tr>
+<th>APP</th>
+<th>FILE</th>
+<th>WEAKNESS</th>
+<th>QSE SAID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Banking</td>
+<td><code>IdempotencyKeys.java</code></td>
+<td><code>java.util.Random</code> for anti-replay nonces</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Defense</td>
+<td><code>operators.py</code></td>
+<td><code>random.choice</code> for one-time authentication codes</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Automotive</td>
+<td><code>backend_session.cpp</code></td>
+<td><strong>ECDH P-256</strong> session key through <code>EVP_PKEY_derive</code></td>
+<td><strong>Unknown</strong> rather than Not Quantum Safe</td>
+</tr>
+<tr>
+<td>Automotive</td>
+<td><code>firmware_crypto.cpp</code></td>
+<td>A fleet-wide AES key, <code>Velora-OTA-Key-1</code>, in source</td>
+<td>only the zero IV (<code>cwe1204</code>)</td>
+</tr>
+<tr>
+<td>Automotive</td>
+<td><code>vehicle_network.cpp</code></td>
+<td><code>rand()</code> seeded with <code>srand(time)</code> for diagnostic seeds</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Automotive</td>
+<td><code>vehicle_network.cpp</code></td>
+<td><strong>3DES</strong> immobilizer</td>
+<td>reported as <code>DES 56</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the documented run, Bob produced one table per application. The automotive table placed QSE's verdict next to what the code does on each line, with the ECDH session marked as the top priority:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part1-stepE-velora.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part1-stepE-velora.png" width="600"></a></p>
+<p>It ended by checking the skill's blind-spot patterns one by one against all three applications. The weak random number generators in all three languages were hits, as were ECDH through <code>EVP_PKEY_derive</code> and the hardcoded key arrays. The two misreports showed up as expected: <code>DES_ecb3</code> as <code>DES 56</code> and <code>EVP_sha1</code> as <code>SHA</code>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../_attachments/bob-part1-stepE-patterns.png" data-desc-position="bottom"><img alt="" src="../_attachments/bob-part1-stepE-patterns.png" width="600"></a></p>
+<p>The automotive "1 Not Quantum Safe" is really <strong>2</strong>. The ECDH session is invisible to the C++ API Discovery scan, and it is the primitive a recorded telematics session depends on.</p>
+<div class="admonition info">
+<p class="admonition-title">WHY NO HARDCODED PASSWORD IS PLANTED</p>
+<p>An earlier draft of this lab hardcoded the banking keystore password, and QSE did not flag it. IBM's commit-time secret scanner (Block Secrets, powered by Vault Radar) did, and it blocked the commit of the lab itself. That is the right division of labor: QSE inventories <strong>cryptography</strong>, and a secret scanner guards <strong>credentials</strong> at commit time. Use both, and never plant a realistic secret in a repository, even in a training lab. Module 4 returns to this with an optional exercise.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">WHAT THIS SECTION DOES AND DOES NOT SAY ABOUT THE SCANNER</p>
+<p>QSE found 63 assets across three languages in under a minute, including a cross-class trace that a human would take an hour to follow. The section says nothing against the tool. It says that <em>Unknown</em> and <em>absent</em> are different claims from <em>safe</em>, and that the review which closes that gap is the assessor's contribution to the engagement.</p>
+</div>
+</li>
+</ol>
+<hr>
+<ol start="3">
+<li>
+<p>Record the result so that Module 2 can build on it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Write qse/baseline/BLIND-SPOTS.md with the table above (your verified version), and add the corrected automotive count to the top of qse/baseline/SUMMARY.md.
+</code></pre></div>
+<p>Bob writes both files under <code>qse/</code>, which is inside the Assessor mode's edit permission. If it proposes to touch anything under an application folder, that is the mode's guardrail failing and worth noting; in the documented run it did not.</p>
+</li>
+</ol>
+<hr>
+<h2 id="ix-key-takeaways"><strong>ix. Key takeaways</strong></h2>
+<hr>
+<ul>
+<li>Read before you scan. Bob's hand-made <code>file:line</code> list is the hypothesis the scanner's inventory is checked against, and the data lifetimes it finds in the code are the inputs the ranking in Module 2 needs</li>
+<li>The IDE extension is for looking and the CLI is for measuring. A scan that anyone can re-run from the same command, with versioned output, is evidence; a panel in one engineer's IDE is a demonstration</li>
+<li>The skill's <code>qse-scan.sh</code> chooses the scan mode per language. Java gets Cryptography Analysis with the compiled classes <strong>and</strong> the test classes on the class path; Python gets Usage Analysis with the virtual environment excluded; C++ gets API Discovery</li>
+<li><code>qse_summary.py</code> turns three result formats into one inventory with one row per asset, the QSE variant string and both compliance labels</li>
+<li>The four <code>quantum_safe</code> labels mean four different things. <em>Not Quantum Safe</em> is a migration item, <em>Not Applicable</em> is judged on classical strength, <em>Quantum Safe</em> is earned in Module 3, and <em>Unknown</em> is resolved by reading the code</li>
+<li>QSE 2.3.3 has specific, knowable blind spots: non-cryptographic random number generators, keys outside crypto calls, ECDH through <code>EVP_PKEY_derive</code>, OpenSSL 3's name-based APIs and algorithms read from configuration at runtime. The skill's <code>blind-spots.md</code> is the checklist, and it is version-specific</li>
+<li>Human review remains essential. The automotive application's single reported quantum-vulnerable asset was two once the code was read, and a report that repeated the scanner's number would have understated the client's exposure</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">CHECKPOINT</p>
+<p>You now have:</p>
+<ul>
+<li><code>qse/baseline/&lt;app&gt;/qs_explorer_result/*.json</code>: three scans, reproducible from one command</li>
+<li><code>qse/baseline/summary.json</code> and <code>SUMMARY.md</code>: one inventory across three languages</li>
+<li><code>qse/baseline/BLIND-SPOTS.md</code>: what the scanner missed, verified in code</li>
+<li>A baseline test count for the banking application (11), and for the other two if their toolchains are installed (10 and 11)</li>
+</ul>
+<p>Compare your results with <code>reference-solution/results/before/</code> in the lab assets folder.</p>
+</div>
+<p></p>
+<p>In the next module, you will turn the inventory into a decision a CISO can sign. Bob triages every asset into two buckets with different clocks, interviews you for the lifetimes the scanner cannot know, ranks the three applications with Mosca's inequality and writes the readiness report. Continue to <strong><a href="../2-1/" target="_blank">Module 2 | From Findings to a Priority Order</a></strong>.</p>
+<hr></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../setup/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Registration and Setup">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Registration and Setup
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../2-1/" class="md-footer__link md-footer__link--next" aria-label="Next: From Findings to a Priority Order">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                From Findings to a Priority Order
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2027 IBM
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "content.code.annotate", "content.code.copy", "content.code.select", "content.tabs.link", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../js/print-site.js"></script>
+      
+        <script src="../_static/hide-toc-nav.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
